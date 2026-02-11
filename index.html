@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's Day ❤️</title>
+
+<style>
+
+/* BACKGROUND */
+body{
+margin:0;
+font-family:Arial,sans-serif;
+text-align:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffc3a0,#ffafbd);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+overflow-x:hidden;
+overflow-y:auto;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* PASSWORD PAGE */
+#lockPage{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+input{
+padding:12px;
+font-size:18px;
+border-radius:8px;
+border:none;
+}
+
+/* MAIN PAGE */
+#mainPage{
+display:none;
+padding:20px;
+min-height:200vh;
+}
+
+h1{font-size:50px;color:white;}
+h2,p{color:white;}
+
+/* BUTTONS */
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:20px;
+}
+
+#yesBtn{background:#ff4d6d;color:white;}
+
+#noBtn{
+background:#333;
+color:white;
+position:fixed;
+}
+
+/* GALLERY */
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.gallery img{
+width:150px;
+height:150px;
+object-fit:cover;
+margin:8px;
+border-radius:15px;
+border:3px solid white;
+}
+
+/* VIDEO */
+video{
+margin-top:20px;
+border-radius:20px;
+border:4px solid white;
+}
+
+/* OVERLAY MESSAGE */
+#overlayMessage{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+color:white;
+font-size:34px;
+font-weight:bold;
+display:none;
+justify-content:center;
+align-items:center;
+text-align:center;
+z-index:9999;
+padding:20px;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+font-size:26px;
+animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* FIREWORK */
+.firework{
+position:fixed;
+width:10px;
+height:10px;
+background:yellow;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+to{
+transform:scale(18);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+<source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PASSWORD -->
+<div id="lockPage">
+<h1>Enter Password ❤️</h1>
+<input type="password" id="passwordInput" placeholder="Password">
+<br><br>
+<button onclick="checkPassword()">Unlock 💖</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage">
+
+<h1>Happy Valentine's Day ❤️</h1>
+<h2>Date: ∞ ♾️</h2>
+<h2>Happy 1st Valentine's Day 💖</h2>
+
+<p>
+Kushi M Sagar 💕<br><br>
+Soon to be…<br>
+<strong>Kushi Sanjith 💍</strong><br><br>
+You are my forever ❤️
+</p>
+
+<h2>Our Love Countdown: ∞ ♾️</h2>
+
+<!-- PHOTOS -->
+<div class="gallery">
+<img src="photo1.jpeg">
+<img src="photo2.jpeg">
+<img src="photo3.jpeg">
+<img src="photo4.jpeg">
+<img src="photo5.jpeg">
+<img src="photo6.jpeg">
+<img src="photo7.jpeg">
+<img src="photo8.jpeg">
+<img src="photo9.jpeg">
+<img src="photo10.jpeg">
+<img src="photo11.jpeg">
+<img src="photo12.jpeg">
+<img src="photo13.jpeg">
+<img src="photo14.jpeg">
+<img src="photo15.jpeg">
+<img src="photo16.jpeg">
+<img src="photo17.jpeg">
+<img src="photo18.jpeg">
+<img src="photo19.jpeg">
+<img src="photo20.jpeg">
+<img src="photo21.jpeg">
+</div>
+
+<!-- VIDEO 1 -->
+<h2>Our Beautiful Memories 🎥</h2>
+
+<video width="320" controls>
+<source src="video1.mp4" type="video/mp4">
+</video>
+
+<!-- VIDEO 2 -->
+<h2>More Special Moments 🎬</h2>
+
+<video width="320" controls>
+<source src="video2.mp4" type="video/mp4">
+</video>
+
+<h2>Will You Be Mine Forever? 💍</h2>
+
+<button id="yesBtn" onclick="celebrate()">YES 💖</button>
+<button id="noBtn">NO 😢</button>
+
+</div>
+
+<!-- MESSAGE -->
+<div id="overlayMessage">
+Happy Valentine’s Day my love ❤️<br><br>
+Many more to come in this and the next lifetime ♾️💖
+</div>
+
+<script>
+
+/* PASSWORD */
+function checkPassword(){
+let pass=document.getElementById("passwordInput").value;
+
+if(pass==="ILOVEYOUCUTTUU"){
+document.getElementById("lockPage").style.display="none";
+document.getElementById("mainPage").style.display="block";
+document.getElementById("bgMusic").play();
+}else{
+alert("Wrong Password 😢");
+}
+}
+
+/* MOVE NO BUTTON */
+const noBtn=document.getElementById("noBtn");
+
+function moveButton(){
+const x=Math.random()*(window.innerWidth-100);
+const y=Math.random()*(window.innerHeight-50);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+
+/* YES CELEBRATION */
+function celebrate(){
+
+const overlay=document.getElementById("overlayMessage");
+overlay.style.display="flex";
+
+setTimeout(()=>{
+overlay.style.display="none";
+},6000);
+
+/* FIREWORKS */
+for(let i=0;i<40;i++){
+const fire=document.createElement("div");
+fire.className="firework";
+fire.style.left=Math.random()*100+"vw";
+fire.style.top=Math.random()*100+"vh";
+document.body.appendChild(fire);
+setTimeout(()=>fire.remove(),1000);
+}
+
+/* HEARTS */
+for(let i=0;i<80;i++){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+}
+</script>
+
+</body>
+</html>
